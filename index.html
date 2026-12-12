@@ -10,8 +10,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
 </head>
 <body>
+  <!-- Moving updates banner. Edit the messages; keep both lists identical. -->
+  <div class="pl-ticker" role="region" aria-label="Latest updates">
+    <div class="pl-ticker__label">Latest</div>
+    <div class="pl-ticker__viewport">
+      <div class="pl-ticker__track">
+        <ul class="pl-ticker__list">
+          <li class="pl-ticker__item">Holiday enquiries open <a href="#services">See services</a></li>
+          <li class="pl-ticker__item">Visa and insurance guidance through authorised providers</li>
+          <li class="pl-ticker__item">New: UAE tours and corporate travel enquiries</li>
+          <li class="pl-ticker__item">Plan a trip: message us on WhatsApp or email</li>
+        </ul>
+        <ul class="pl-ticker__list" aria-hidden="true">
+          <li class="pl-ticker__item">Holiday enquiries open <a href="#services" tabindex="-1">See services</a></li>
+          <li class="pl-ticker__item">Visa and insurance guidance through authorised providers</li>
+          <li class="pl-ticker__item">New: UAE tours and corporate travel enquiries</li>
+          <li class="pl-ticker__item">Plan a trip: message us on WhatsApp or email</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <a class="brand" href="#home" aria-label="PROLYOT home">
       <img class="brand-logo" src="prolyot-logo.png" alt="PROLYOT — Travel & Holidays">
@@ -40,14 +62,91 @@
       <p class="brand-tagline">YOUR JOURNEY WITH A SIGNATURE.</p>
     </section>
     <section class="section services" id="services">
-      <div class="section-heading"><div><p class="eyebrow">WHAT WE CAN HELP WITH</p><h2>Travel made <em>easier.</em></h2></div><p>Travel support shaped around your plans, preferences and budget.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">WHAT WE CAN HELP WITH</p><h2>Travel made <em>easier.</em></h2></div><p>Travel support shaped around your plans, preferences and budget. Tap WhatsApp or Email on any service and your enquiry is filled in for you.</p></div>
       <div class="service-grid">
-        <article class="service-card"><span>✈</span><h3>Flight bookings</h3><p>Enquire about domestic and international flight options.</p></article>
-        <article class="service-card"><span>⌂</span><h3>Hotel reservations</h3><p>Find accommodation options for your next stay.</p></article>
-        <article class="service-card"><span>◈</span><h3>Holiday packages</h3><p>Explore domestic and international holiday ideas.</p></article>
-        <article class="service-card"><span>◎</span><h3>Custom travel planning</h3><p>Build an itinerary around your interests and schedule.</p></article>
-        <article class="service-card"><span>▤</span><h3>Visa assistance</h3><p>Guidance through authorised visa service providers.</p></article>
-        <article class="service-card"><span>＋</span><h3>Travel insurance</h3><p>Enquire about travel insurance through authorised providers.</p></article>
+
+        <article class="service-card"><span>◈</span><h3>Tour packages</h3><p class="service-lead">Holiday, family, honeymoon, group and custom trips.</p>
+          <ul class="service-items">
+            <li>Hajj &amp; Umrah Packages</li>
+            <li>Ziyarat Tours</li>
+            <li>Holiday &amp; Family Packages</li>
+            <li>Couple &amp; Honeymoon Packages</li>
+            <li>Group &amp; Student Tours</li>
+            <li>Weekend &amp; Adventure Getaways</li>
+            <li>Customised Tour Packages</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Tour packages">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Tour packages">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>✈</span><h3>Travel bookings</h3><p class="service-lead">Enquire about stays, flights and tickets.</p>
+          <ul class="service-items">
+            <li>Hotels &amp; Resorts</li>
+            <li>Flight Tickets</li>
+            <li>Train, Bus &amp; Cruise Tickets</li>
+            <li>Attraction &amp; Activity Tickets</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Travel bookings">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Travel bookings">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>◎</span><h3>Travel support</h3><p class="service-lead">Planning and cover, through authorised providers where needed.</p>
+          <ul class="service-items">
+            <li>Travel Insurance</li>
+            <li>Trip Planning &amp; Itinerary Design</li>
+            <li>Airport Transfers &amp; Meet &amp; Greet</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Travel support">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Travel support">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>▣</span><h3>Car rental</h3><p class="service-lead">Economy to luxury, self-drive or with a chauffeur.</p>
+          <ul class="service-items">
+            <li>Economy &amp; Family Cars</li>
+            <li>Premium &amp; Luxury Cars</li>
+            <li>Self-Drive &amp; Chauffeur-Driven Options</li>
+            <li>Daily, Weekly &amp; Monthly Rentals</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Car rental">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Car rental">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>▤</span><h3>Visa assistance</h3><p class="service-lead">Guidance through authorised visa service providers.</p>
+          <ul class="service-items">
+            <li>Tourist, Visit &amp; Family Visas</li>
+            <li>Schengen Visas</li>
+            <li>Business Visas</li>
+            <li>Student Visas</li>
+            <li>E-Visas</li>
+            <li>Visa Extensions &amp; Renewals</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Visa assistance">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Visa assistance">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>❏</span><h3>Documentation</h3><p class="service-lead">Paperwork support, with authorised partners where required.</p>
+          <ul class="service-items">
+            <li>Document Preparation &amp; Attestation Support</li>
+            <li>Government Application Assistance</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Documentation support">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Documentation support">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>✦</span><h3>UAE &amp; Dubai tours</h3><p class="service-lead">Local experiences for visitors and residents.</p>
+          <ul class="service-items">
+            <li>Desert Safari</li>
+            <li>City Tours</li>
+            <li>Dhow &amp; Cruise Experiences</li>
+            <li>Theme Parks</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="UAE and Dubai tours">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="UAE and Dubai tours">Email</a></div>
+        </article>
+
+        <article class="service-card"><span>⌂</span><h3>Corporate &amp; group travel</h3><p class="service-lead">Travel for teams, events and business trips.</p>
+          <ul class="service-items">
+            <li>Business Trips</li>
+            <li>Staff Travel</li>
+            <li>Group Bookings</li>
+            <li>Events &amp; Conferences</li>
+          </ul>
+          <div class="service-actions"><a class="enq-btn enq-btn--wa" href="#contact" data-enquire="whatsapp" data-service="Corporate and group travel">WhatsApp</a><a class="enq-btn enq-btn--mail" href="#contact" data-enquire="email" data-service="Corporate and group travel">Email</a></div>
+        </article>
+
       </div>
     </section>
     <section class="destinations section" id="destinations">
@@ -67,7 +166,10 @@
     <section class="contact section" id="contact">
       <p class="eyebrow">LET'S TALK TRAVEL</p><h2>Your next journey<br><em>starts here.</em></h2>
       <p>Tell us what you have in mind. We'll be happy to hear from you.</p>
-      <a class="button button-gold" href="mailto:prolyotofficial@gmail.com?subject=Travel%20enquiry%20-%20PROLYOT">Email PROLYOT</a>
+      <div class="contact-actions">
+        <a class="button button-whatsapp" href="#contact" data-enquire="whatsapp" data-service="your travel plans">Enquire on WhatsApp</a>
+        <a class="button button-gold" href="mailto:prolyotofficial@gmail.com?subject=Travel%20enquiry%20-%20PROLYOT" data-enquire="email" data-service="your travel plans">Email PROLYOT</a>
+      </div>
       <p class="contact-detail">First office planned for Tirunelveli, Tamil Nadu, India.</p>
     </section>
   </main>
@@ -79,6 +181,13 @@
     <p>© <span id="year"></span> PROLYOT Travel &amp; Holidays. All rights reserved.</p>
     <p class="footer-note">Travel plans are subject to provider availability and applicable terms.</p>
   </footer>
+
+  <a class="wa-float" href="#contact" data-enquire="whatsapp" data-service="your travel services" aria-label="Chat on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
   <script src="script.js"></script>
+  <script src="enquiry.js"></script>
 </body>
 </html>
