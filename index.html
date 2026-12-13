@@ -28,7 +28,7 @@
   </button>
 
   <nav class="nav" id="main-nav">
-    <a href="#tours">Tours</a>
+    <a href="#tours-card">Tours</a>
     <a href="#bookings">Bookings</a>
     <a href="#cars">Cars</a>
     <a href="#visas">Visas</a>
@@ -44,10 +44,16 @@
   <span class="news-label">LATEST UPDATES</span>
   <div class="news-window">
     <div class="news-track">
-      <span>Explore Hajj &amp; Umrah travel options with PROLYOT</span>
-      <span>Plan your next holiday with personalised assistance</span>
-      <span>Contact us for travel, visa and booking enquiries</span>
-      <span>Explore Hajj &amp; Umrah travel options with PROLYOT</span>
+      <div class="news-group">
+        <span>Explore Hajj &amp; Umrah travel options with PROLYOT</span>
+        <span>Plan your next holiday with personalised assistance</span>
+        <span>Contact us for travel, visa and booking enquiries</span>
+      </div>
+      <div class="news-group" aria-hidden="true">
+        <span>Explore Hajj &amp; Umrah travel options with PROLYOT</span>
+        <span>Plan your next holiday with personalised assistance</span>
+        <span>Contact us for travel, visa and booking enquiries</span>
+      </div>
     </div>
   </div>
 </div>
@@ -82,22 +88,6 @@
       to make planning simpler.
     </p>
     <p class="brand-tagline">YOUR JOURNEY WITH A SIGNATURE.</p>
-  </section>
-
-  <!-- Featured Hajj and Umrah -->
-  <section class="featured section" id="tours">
-    <div class="featured-image"></div>
-    <div class="featured-copy">
-      <p class="eyebrow">A JOURNEY OF FAITH</p>
-      <h2>Hajj &amp; Umrah<br><em>Travel Packages</em></h2>
-      <p>
-        Explore pilgrimage travel options with thoughtful planning
-        and personalised enquiry assistance.
-      </p>
-      <a class="button button-gold" href="mailto:prolyotofficial@gmail.com?subject=Hajj%20and%20Umrah%20Enquiry%20-%20PROLYOT">
-        Enquire Now
-      </a>
-    </div>
   </section>
 
   <!-- Services -->
@@ -177,116 +167,144 @@
       <article class="destination destination-wide" style="--photo:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=85')">
         <span>INDIAN OCEAN</span><h3>Maldives</h3>
       </article>
+
       <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85')">
         <span>MIDDLE EAST</span><h3>Dubai</h3>
       </article>
+
       <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=900&q=85')">
         <span>SOUTHEAST ASIA</span><h3>Thailand</h3>
       </article>
-      
-<article class="destination" style="--photo:url('https://images.unsplash.com/photo-1529921879218-f99546d0d2d3?auto=format&fit=crop&w=900&q=85')">
-  <span>EAST ASIA</span><h3>Macau</h3>
-</article>
+
+      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1788877144937-e8f223a4a41a?auto=format&fit=crop&w=900&q=85')">
+        <span>EAST ASIA</span><h3>Macau</h3>
+      </article>
+
       <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85')">
         <span>ASIA</span><h3>Singapore</h3>
       </article>
     </div>
     <p class="small-note">Destination images are illustrative. Availability and travel requirements vary.</p>
   </section>
-  
-<!-- Travel Essentials -->
-<section class="travel-essentials section" id="travel-essentials">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">PLAN SMARTER</p>
-      <h2>Travel <em>Essentials.</em></h2>
-    </div>
-    <p>Check local times and explore indicative currency conversions before your journey.</p>
-  </div>
 
-  <div class="essentials-grid">
-    <div class="essential-card">
-      <p class="eyebrow">WORLD CLOCK</p>
-      <h3>Local Times Around the World</h3>
-      <div class="clock-grid">
-        <div class="clock-item">
-          <span>India</span>
-          <strong data-clock="Asia/Kolkata">--:--:--</strong>
-          <small>New Delhi</small>
-        </div>
-        <div class="clock-item">
-          <span>UAE</span>
-          <strong data-clock="Asia/Dubai">--:--:--</strong>
-          <small>Dubai</small>
-        </div>
-        <div class="clock-item">
-          <span>Singapore</span>
-          <strong data-clock="Asia/Singapore">--:--:--</strong>
-          <small>Singapore</small>
-        </div>
-        <div class="clock-item">
-          <span>Thailand</span>
-          <strong data-clock="Asia/Bangkok">--:--:--</strong>
-          <small>Bangkok</small>
-        </div>
-        <div class="clock-item">
-          <span>Macau</span>
-          <strong data-clock="Asia/Macau">--:--:--</strong>
-          <small>Macau</small>
-        </div>
-        <div class="clock-item">
-          <span>Maldives</span>
-          <strong data-clock="Indian/Maldives">--:--:--</strong>
-          <small>Malé</small>
-        </div>
+  <!-- Travel Essentials -->
+  <section class="travel-essentials section" id="travel-essentials">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PLAN SMARTER</p>
+        <h2>Travel <em>Essentials.</em></h2>
       </div>
+      <p>Check local times and explore indicative currency conversions before your journey.</p>
     </div>
 
-    <div class="essential-card">
-      <p class="eyebrow">CURRENCY CONVERTER</p>
-      <h3>Convert Your Currency</h3>
+    <div class="essentials-grid">
 
-      <label for="currency-amount">Amount</label>
-      <input id="currency-amount" type="number" min="0" step="any" value="1000">
+      <div class="essential-card">
+        <p class="eyebrow">WORLD CLOCK</p>
+        <h3>Local Times Around the World</h3>
 
-      <div class="currency-fields">
-        <div>
-          <label for="currency-from">From</label>
-          <select id="currency-from">
-            <option value="INR" selected>INR – Indian Rupee</option>
-            <option value="AED">AED – UAE Dirham</option>
-            <option value="USD">USD – US Dollar</option>
-            <option value="EUR">EUR – Euro</option>
-            <option value="SGD">SGD – Singapore Dollar</option>
-            <option value="THB">THB – Thai Baht</option>
-            <option value="MOP">MOP – Macanese Pataca</option>
-          </select>
-        </div>
-        <div>
-          <label for="currency-to">To</label>
-          <select id="currency-to">
-            <option value="INR">INR – Indian Rupee</option>
-            <option value="AED" selected>AED – UAE Dirham</option>
-            <option value="USD">USD – US Dollar</option>
-            <option value="EUR">EUR – Euro</option>
-            <option value="SGD">SGD – Singapore Dollar</option>
-            <option value="THB">THB – Thai Baht</option>
-            <option value="MOP">MOP – Macanese Pataca</option>
-          </select>
+        <div class="clock-grid">
+          <div class="clock-item">
+            <span>India</span>
+            <strong data-clock="Asia/Kolkata">--:--</strong>
+            <small>New Delhi</small>
+          </div>
+
+          <div class="clock-item">
+            <span>UAE</span>
+            <strong data-clock="Asia/Dubai">--:--</strong>
+            <small>Dubai</small>
+          </div>
+
+          <div class="clock-item">
+            <span>UK</span>
+            <strong data-clock="Europe/London">--:--</strong>
+            <small>London</small>
+          </div>
+
+          <div class="clock-item">
+            <span>USA</span>
+            <strong data-clock="America/New_York">--:--</strong>
+            <small>New York</small>
+          </div>
+
+          <div class="clock-item">
+            <span>Singapore</span>
+            <strong data-clock="Asia/Singapore">--:--</strong>
+            <small>Singapore</small>
+          </div>
+
+          <div class="clock-item">
+            <span>Thailand</span>
+            <strong data-clock="Asia/Bangkok">--:--</strong>
+            <small>Bangkok</small>
+          </div>
+
+          <div class="clock-item">
+            <span>Maldives</span>
+            <strong data-clock="Indian/Maldives">--:--</strong>
+            <small>Malé</small>
+          </div>
+
+          <div class="clock-item">
+            <span>Macau</span>
+            <strong data-clock="Asia/Macau">--:--</strong>
+            <small>Macau</small>
+          </div>
         </div>
       </div>
 
-      <div class="conversion-result" aria-live="polite">
-        <span>Converted amount</span>
-        <strong id="currency-result">Loading rates...</strong>
+      <div class="essential-card">
+        <p class="eyebrow">CURRENCY CONVERTER</p>
+        <h3>Convert Your Currency</h3>
+
+        <label for="currency-amount">Amount</label>
+        <input id="currency-amount" type="number" min="0" step="any" value="1000">
+
+        <div class="currency-fields">
+          <div>
+            <label for="currency-from">From</label>
+            <select id="currency-from">
+              <option value="INR" selected>INR – Indian Rupee</option>
+              <option value="AED">AED – UAE Dirham</option>
+              <option value="USD">USD – US Dollar</option>
+              <option value="EUR">EUR – Euro</option>
+              <option value="SGD">SGD – Singapore Dollar</option>
+              <option value="THB">THB – Thai Baht</option>
+              <option value="MOP">MOP – Macanese Pataca</option>
+            </select>
+          </div>
+
+          <button type="button" class="currency-swap" id="currency-swap" aria-label="Swap currencies" title="Swap currencies">
+            ⇄
+          </button>
+
+          <div>
+            <label for="currency-to">To</label>
+            <select id="currency-to">
+              <option value="INR">INR – Indian Rupee</option>
+              <option value="AED" selected>AED – UAE Dirham</option>
+              <option value="USD">USD – US Dollar</option>
+              <option value="EUR">EUR – Euro</option>
+              <option value="SGD">SGD – Singapore Dollar</option>
+              <option value="THB">THB – Thai Baht</option>
+              <option value="MOP">MOP – Macanese Pataca</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="conversion-result" aria-live="polite">
+          <span>Converted amount</span>
+          <strong id="currency-result">Loading rates...</strong>
+        </div>
+
+        <p class="currency-status" id="currency-status">Fetching the latest available rates...</p>
+        <p class="currency-note">Indicative daily rates only. Actual bank, card and exchange-counter rates may differ. Rates are not a quotation or guarantee.</p>
+        <p class="currency-note">Rates provided by <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>.</p>
       </div>
 
-      <p class="currency-status" id="currency-status">Fetching the latest available rates...</p>
-      <p class="currency-note">Indicative daily rates only. Actual bank, card and exchange-counter rates may differ. Rates are not a quotation or guarantee.</p>
     </div>
-  </div>
-</section>
-
+  </section>
 
   <!-- Why choose us -->
   <section class="why section">
@@ -306,19 +324,7 @@
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="process section">
-    <p class="eyebrow">SIMPLE &amp; CONVENIENT</p>
-    <h2>How It <em>Works.</em></h2>
-    <div class="process-grid">
-      <article><span>01</span><h3>Choose Your Service</h3><p>Explore our travel services and decide what you need.</p></article>
-      <article><span>02</span><h3>Send an Enquiry</h3><p>Contact our team by email with your travel requirements.</p></article>
-      <article><span>03</span><h3>Discuss Your Plans</h3><p>We'll help you explore suitable options and next steps.</p></article>
-      <article><span>04</span><h3>Plan Your Journey</h3><p>Move forward with your selected travel arrangements.</p></article>
-    </div>
-  </section>
-
-  <!-- About -->
+  <!-- About and journey steps -->
   <section class="about section" id="about">
     <div class="about-image"></div>
     <div class="about-copy">
@@ -329,7 +335,15 @@
         clear, convenient and enjoyable through friendly, personalised assistance.
         From the first enquiry to exploring your options, we're here to help.
       </p>
-      <a class="text-link" href="#contact">Let's plan your journey <span>→</span></a>
+      <div class="journey-steps" aria-label="Our travel planning steps">
+        <span>Choose</span>
+        <b>→</b>
+        <span>Enquire</span>
+        <b>→</b>
+        <span>Discuss</span>
+        <b>→</b>
+        <span>Get Your Plan</span>
+      </div>
     </div>
   </section>
 
@@ -368,9 +382,9 @@
 
   <!-- Contact -->
   <section class="contact section" id="contact">
-    <p class="eyebrow">LET'S TALK TRAVEL</p>
+    <p class="eyebrow">LET'S PLAN YOUR JOURNEY</p>
     <h2>Your next journey<br><em>starts here.</em></h2>
-    <p>Tell us what you have in mind. We'd be happy to hear from you.</p>
+    <p>Choose your next destination or travel service. Tell us what you have in mind. We'd be happy to hear from you.</p>
     <a class="button button-gold" href="mailto:prolyotofficial@gmail.com?subject=Travel%20Enquiry%20-%20PROLYOT">Email PROLYOT</a>
     <p class="contact-detail">Email: prolyotofficial@gmail.com</p>
     <p class="contact-detail">First office planned for Tirunelveli, Tamil Nadu, India.</p>
@@ -394,7 +408,7 @@
     <a href="#contact">Contact</a>
   </div>
   <p>© <span id="year"></span> PROLYOT Travel &amp; Holidays. All rights reserved.</p>
-  <p class="footer-note">Travel plans are subject to provider availability, applicable requirements and terms.</p>
+  <p class="footer-note">Travel plans are subject to provider availability, applicable requirements and terms. Visa assistance does not guarantee approval.</p>
 </footer>
 
 <script src="script.js"></script>
