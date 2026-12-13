@@ -183,12 +183,110 @@
       <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=900&q=85')">
         <span>SOUTHEAST ASIA</span><h3>Thailand</h3>
       </article>
+      
+<article class="destination" style="--photo:url('https://images.unsplash.com/photo-1529921879218-f99546d0d2d3?auto=format&fit=crop&w=900&q=85')">
+  <span>EAST ASIA</span><h3>Macau</h3>
+</article>
       <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85')">
         <span>ASIA</span><h3>Singapore</h3>
       </article>
     </div>
     <p class="small-note">Destination images are illustrative. Availability and travel requirements vary.</p>
   </section>
+  
+<!-- Travel Essentials -->
+<section class="travel-essentials section" id="travel-essentials">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">PLAN SMARTER</p>
+      <h2>Travel <em>Essentials.</em></h2>
+    </div>
+    <p>Check local times and explore indicative currency conversions before your journey.</p>
+  </div>
+
+  <div class="essentials-grid">
+    <div class="essential-card">
+      <p class="eyebrow">WORLD CLOCK</p>
+      <h3>Local Times Around the World</h3>
+      <div class="clock-grid">
+        <div class="clock-item">
+          <span>India</span>
+          <strong data-clock="Asia/Kolkata">--:--:--</strong>
+          <small>New Delhi</small>
+        </div>
+        <div class="clock-item">
+          <span>UAE</span>
+          <strong data-clock="Asia/Dubai">--:--:--</strong>
+          <small>Dubai</small>
+        </div>
+        <div class="clock-item">
+          <span>Singapore</span>
+          <strong data-clock="Asia/Singapore">--:--:--</strong>
+          <small>Singapore</small>
+        </div>
+        <div class="clock-item">
+          <span>Thailand</span>
+          <strong data-clock="Asia/Bangkok">--:--:--</strong>
+          <small>Bangkok</small>
+        </div>
+        <div class="clock-item">
+          <span>Macau</span>
+          <strong data-clock="Asia/Macau">--:--:--</strong>
+          <small>Macau</small>
+        </div>
+        <div class="clock-item">
+          <span>Maldives</span>
+          <strong data-clock="Indian/Maldives">--:--:--</strong>
+          <small>Malé</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="essential-card">
+      <p class="eyebrow">CURRENCY CONVERTER</p>
+      <h3>Convert Your Currency</h3>
+
+      <label for="currency-amount">Amount</label>
+      <input id="currency-amount" type="number" min="0" step="any" value="1000">
+
+      <div class="currency-fields">
+        <div>
+          <label for="currency-from">From</label>
+          <select id="currency-from">
+            <option value="INR" selected>INR – Indian Rupee</option>
+            <option value="AED">AED – UAE Dirham</option>
+            <option value="USD">USD – US Dollar</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="SGD">SGD – Singapore Dollar</option>
+            <option value="THB">THB – Thai Baht</option>
+            <option value="MOP">MOP – Macanese Pataca</option>
+          </select>
+        </div>
+        <div>
+          <label for="currency-to">To</label>
+          <select id="currency-to">
+            <option value="INR">INR – Indian Rupee</option>
+            <option value="AED" selected>AED – UAE Dirham</option>
+            <option value="USD">USD – US Dollar</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="SGD">SGD – Singapore Dollar</option>
+            <option value="THB">THB – Thai Baht</option>
+            <option value="MOP">MOP – Macanese Pataca</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="conversion-result" aria-live="polite">
+        <span>Converted amount</span>
+        <strong id="currency-result">Loading rates...</strong>
+      </div>
+
+      <p class="currency-status" id="currency-status">Fetching the latest available rates...</p>
+      <p class="currency-note">Indicative daily rates only. Actual bank, card and exchange-counter rates may differ. Rates are not a quotation or guarantee.</p>
+    </div>
+  </div>
+</section>
+
 
   <!-- Why choose us -->
   <section class="why section">
