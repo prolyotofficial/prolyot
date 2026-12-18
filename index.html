@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO -->
-  <title>PROLYOT Travel & Holidays | Hajj, Umrah, Tours & Travel Services</title>
-  <meta name="description" content="PROLYOT Travel & Holidays offers Hajj and Umrah packages, holidays, honeymoon tours, flights, hotels, car rentals and visa assistance. Your Journey with a Signature.">
+  <title>PROLYOT Travel & Holidays | Holidays, Visas, Flights, Hotels & Travel Assistance</title>
+  <meta name="description" content="PROLYOT Travel & Holidays offers holiday and honeymoon planning, flights, hotels, car rentals, visa assistance and Hajj & Umrah travel enquiries. Your Journey with a Signature.">
   <meta name="theme-color" content="#25365A">
 
   <!-- Canonical URL -->
@@ -14,6 +14,7 @@
 
   <!-- PROLYOT Favicon -->
   <link rel="icon" type="image/png" sizes="512x512" href="https://prolyot.com/prolyot-logo.png">
+  <link rel="apple-touch-icon" href="https://prolyot.com/prolyot-logo.png">
 
   <!-- Google Website Identity -->
   <script type="application/ld+json">
@@ -35,14 +36,17 @@
     "alternateName": "PROLYOT",
     "url": "https://prolyot.com/",
     "logo": "https://prolyot.com/prolyot-logo.png",
+    "image": "https://prolyot.com/prolyot-logo.png",
     "email": "prolyotofficial@gmail.com",
-    "telephone": "+91 756 10 20 900",
-    "description": "Travel planning and assistance for Hajj, Umrah, holidays, flights, hotels, car rentals, visa services and travel support.",
+    "telephone": "+917561020900",
+    "areaServed": "IN",
+    "description": "Travel planning and assistance for holidays, flights, hotels, car rentals, visa services and travel support, including Hajj and Umrah travel enquiries.",
     "slogan": "Your Journey with a Signature.",
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+91 756 10 20 900",
+      "telephone": "+917561020900",
       "contactType": "customer service",
+      "areaServed": "IN",
       "availableLanguage": ["English", "Tamil"]
     }
   }
@@ -52,7 +56,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PROLYOT Travel & Holidays">
   <meta property="og:title" content="PROLYOT Travel & Holidays | Your Journey with a Signature">
-  <meta property="og:description" content="Explore Hajj and Umrah, holidays, flights, hotels, car rentals and visa assistance with PROLYOT Travel & Holidays.">
+  <meta property="og:description" content="Explore holidays, flights, hotels, car rentals, visa assistance and Hajj & Umrah travel enquiries with PROLYOT Travel & Holidays.">
   <meta property="og:url" content="https://prolyot.com/">
   <meta property="og:image" content="https://prolyot.com/prolyot-logo.png">
   <meta property="og:image:alt" content="PROLYOT Travel & Holidays logo">
@@ -60,18 +64,45 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PROLYOT Travel & Holidays | Your Journey with a Signature">
-  <meta name="twitter:description" content="Explore Hajj and Umrah, holidays, flights, hotels, car rentals and visa assistance with PROLYOT Travel & Holidays.">
+  <meta name="twitter:description" content="Explore holidays, flights, hotels, car rentals, visa assistance and Hajj & Umrah travel enquiries with PROLYOT Travel & Holidays.">
   <meta name="twitter:image" content="https://prolyot.com/prolyot-logo.png">
   <meta name="twitter:image:alt" content="PROLYOT Travel & Holidays logo">
 
-  <!-- Fonts and Styles -->
+  <!-- Performance hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.exchangerate-api.com">
+
+  <!-- Fonts and Styles -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- WhatsApp Button Styling -->
+  <!-- Extra styling: WhatsApp button, skip link, image fallbacks -->
   <style>
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 10000;
+      padding: 10px 16px;
+      background: #25365A;
+      color: #ffffff;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 8px;
+    }
+
+    /* Colour shows if a destination photo fails to load */
+    .destination {
+      background-color: #25365A;
+    }
+
     .whatsapp-float {
       position: fixed;
       right: 20px;
@@ -118,6 +149,12 @@
       color: #ffffff;
     }
 
+    .whatsapp-contact-button svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
     .contact-detail a {
       color: inherit;
       text-decoration: none;
@@ -134,14 +171,22 @@
         padding: 12px 15px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .whatsapp-float {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
 <body>
 
+<a class="skip-link" href="#home">Skip to main content</a>
+
 <header class="site-header">
   <a class="brand" href="#home" aria-label="PROLYOT home">
-    <img class="brand-logo" src="prolyot-logo.png" alt="PROLYOT logo">
+    <img class="brand-logo" src="https://prolyot.com/prolyot-logo.png" alt="PROLYOT logo" width="48" height="48" decoding="async">
     <span class="brand-copy">
       <strong>PROLYOT</strong>
       <small>TRAVEL &amp; HOLIDAYS</small>
@@ -152,13 +197,9 @@
     <span></span><span></span><span></span>
   </button>
 
-  <nav class="nav" id="main-nav">
-    <a href="#tours-card">Tours</a>
-    <a href="#bookings">Bookings</a>
-    <a href="#cars">Cars</a>
-    <a href="#visas">Visas</a>
-    <a href="#support">Support</a>
-    <a href="#documents">Documents</a>
+  <nav class="nav" id="main-nav" aria-label="Main navigation">
+    <a href="#services">Services</a>
+    <a href="#destinations">Destinations</a>
     <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </nav>
@@ -170,12 +211,12 @@
   <div class="news-window">
     <div class="news-track">
       <div class="news-group">
-        <span>Explore Hajj &amp; Umrah travel options with PROLYOT</span>
+        <span>Enquire about Hajj &amp; Umrah travel assistance with PROLYOT</span>
         <span>Plan your next holiday with personalised assistance</span>
         <span>Contact us for travel, visa and booking enquiries</span>
       </div>
       <div class="news-group" aria-hidden="true">
-        <span>Explore Hajj &amp; Umrah travel options with PROLYOT</span>
+        <span>Enquire about Hajj &amp; Umrah travel assistance with PROLYOT</span>
         <span>Plan your next holiday with personalised assistance</span>
         <span>Contact us for travel, visa and booking enquiries</span>
       </div>
@@ -208,7 +249,7 @@
     <p class="eyebrow">WELCOME TO PROLYOT</p>
     <h2>See the world.<br><em>Make it yours.</em></h2>
     <p>
-      From meaningful pilgrimages to memorable holidays,
+      From meaningful journeys to memorable holidays,
       PROLYOT brings travel services and personalised assistance together
       to make planning simpler.
     </p>
@@ -228,15 +269,15 @@
     <div class="service-grid">
 
       <article class="service-card" id="tours-card">
-        <span class="service-icon">✈</span>
+        <span class="service-icon" aria-hidden="true">✈</span>
         <p class="card-number">01 / EXPLORE</p>
         <h3>Tour Packages</h3>
-        <p>Hajj, Umrah, holiday, honeymoon, group and custom packages, including weekend and adventure getaways.</p>
+        <p>Holiday, honeymoon, group and custom packages, including weekend and adventure getaways. Hajj and Umrah travel enquiries are also welcome.</p>
         <a class="text-link" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20tour%20packages." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
 
       <article class="service-card" id="bookings">
-        <span class="service-icon">◇</span>
+        <span class="service-icon" aria-hidden="true">◇</span>
         <p class="card-number">02 / RESERVE</p>
         <h3>Travel Bookings</h3>
         <p>Hotels, resorts, flights, train, bus and cruise tickets, plus attraction and activity tickets.</p>
@@ -244,7 +285,7 @@
       </article>
 
       <article class="service-card" id="support">
-        <span class="service-icon">◎</span>
+        <span class="service-icon" aria-hidden="true">◎</span>
         <p class="card-number">03 / ASSIST</p>
         <h3>Travel Support</h3>
         <p>Travel insurance, trip planning, itinerary design and airport transfers with meet-and-greet assistance.</p>
@@ -252,7 +293,7 @@
       </article>
 
       <article class="service-card" id="cars">
-        <span class="service-icon">▰</span>
+        <span class="service-icon" aria-hidden="true">▰</span>
         <p class="card-number">04 / DRIVE</p>
         <h3>Car Rental</h3>
         <p>Economy, family, premium and luxury cars, with self-drive or chauffeur-driven options and flexible rental periods.</p>
@@ -260,7 +301,7 @@
       </article>
 
       <article class="service-card" id="visas">
-        <span class="service-icon">▤</span>
+        <span class="service-icon" aria-hidden="true">▤</span>
         <p class="card-number">05 / DISCOVER</p>
         <h3>Visa Services</h3>
         <p>Tourist, visit, family, Schengen, business, student and e-visa assistance, including extensions and renewals.</p>
@@ -268,7 +309,7 @@
       </article>
 
       <article class="service-card" id="documents">
-        <span class="service-icon">▧</span>
+        <span class="service-icon" aria-hidden="true">▧</span>
         <p class="card-number">06 / SUPPORT</p>
         <h3>Documents &amp; Government Services</h3>
         <p>Document preparation, attestation support and government application assistance.</p>
@@ -289,23 +330,24 @@
     </div>
 
     <div class="destination-grid">
-      <article class="destination destination-wide" style="--photo:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=85')">
+      <article class="destination destination-wide" style="--photo:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80')">
         <span>INDIAN OCEAN</span><h3>Maldives</h3>
       </article>
 
-      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85')">
+      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80')">
         <span>MIDDLE EAST</span><h3>Dubai</h3>
       </article>
 
-      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=900&q=85')">
+      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=900&q=80')">
         <span>SOUTHEAST ASIA</span><h3>Thailand</h3>
       </article>
 
-      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1788877144937-e8f223a4a41a?auto=format&fit=crop&w=900&q=85')">
+      <!-- TODO: confirm this Macau photo loads and shows Macau; replace the URL if not -->
+      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1788877144937-e8f223a4a41a?auto=format&fit=crop&w=900&q=80')">
         <span>EAST ASIA</span><h3>Macau</h3>
       </article>
 
-      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85')">
+      <article class="destination" style="--photo:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80')">
         <span>ASIA</span><h3>Singapore</h3>
       </article>
     </div>
@@ -377,6 +419,7 @@
             <small>Macau</small>
           </div>
         </div>
+        <noscript><p class="currency-note">Enable JavaScript to see live local times.</p></noscript>
       </div>
 
       <div class="essential-card">
@@ -384,7 +427,7 @@
         <h3>Convert Your Currency</h3>
 
         <label for="currency-amount">Amount</label>
-        <input id="currency-amount" type="number" min="0" step="any" value="1000">
+        <input id="currency-amount" type="number" min="0" step="any" value="1000" inputmode="decimal">
 
         <div class="currency-fields">
           <div>
@@ -426,6 +469,7 @@
         <p class="currency-status" id="currency-status">Fetching the latest available rates...</p>
         <p class="currency-note">Indicative daily rates only. Actual bank, card and exchange-counter rates may differ. Rates are not a quotation or guarantee.</p>
         <p class="currency-note">Rates provided by <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>.</p>
+        <noscript><p class="currency-note">Enable JavaScript to use the currency converter.</p></noscript>
       </div>
 
     </div>
@@ -442,10 +486,10 @@
     </div>
 
     <div class="why-grid">
-      <article><span>✦</span><h3>Personalised Assistance</h3><p>Travel guidance shaped around your needs and preferences.</p></article>
-      <article><span>◇</span><h3>Multiple Travel Services</h3><p>Explore a range of travel services in one convenient place.</p></article>
-      <article><span>◎</span><h3>Thoughtful Planning</h3><p>Clear communication and support throughout your enquiry.</p></article>
-      <article><span>✈</span><h3>Journey-Focused Service</h3><p>Helping you explore options for journeys that matter.</p></article>
+      <article><span aria-hidden="true">✦</span><h3>Personalised Assistance</h3><p>Travel guidance shaped around your needs and preferences.</p></article>
+      <article><span aria-hidden="true">◇</span><h3>Multiple Travel Services</h3><p>Explore a range of travel services in one convenient place.</p></article>
+      <article><span aria-hidden="true">◎</span><h3>Thoughtful Planning</h3><p>Clear communication and support throughout your enquiry.</p></article>
+      <article><span aria-hidden="true">✈</span><h3>Journey-Focused Service</h3><p>Helping you explore options for journeys that matter.</p></article>
     </div>
   </section>
 
@@ -462,11 +506,11 @@
       </p>
       <div class="journey-steps" aria-label="Our travel planning steps">
         <span>Choose</span>
-        <b>→</b>
+        <b aria-hidden="true">→</b>
         <span>Enquire</span>
-        <b>→</b>
+        <b aria-hidden="true">→</b>
         <span>Discuss</span>
-        <b>→</b>
+        <b aria-hidden="true">→</b>
         <span>Get Your Plan</span>
       </div>
     </div>
@@ -493,6 +537,10 @@
       <details>
         <summary>Can I enquire about visa assistance?</summary>
         <p>Yes. Contact us with your destination and visa category. Requirements and decisions are subject to the relevant authorities.</p>
+      </details>
+      <details>
+        <summary>Can I enquire about Hajj or Umrah travel?</summary>
+        <p>Yes, you can send us an enquiry. Hajj and Umrah arrangements are subject to government regulations, quotas, authorised providers and official requirements, which must be confirmed before anything is finalised.</p>
       </details>
       <details>
         <summary>Do you provide airport transfers and car rentals?</summary>
@@ -543,7 +591,7 @@
 
 <footer class="site-footer">
   <a class="brand footer-brand" href="#home">
-    <img class="brand-logo footer-logo" src="prolyot-logo.png" alt="PROLYOT logo">
+    <img class="brand-logo footer-logo" src="https://prolyot.com/prolyot-logo.png" alt="PROLYOT logo" width="48" height="48" loading="lazy" decoding="async">
     <span class="brand-copy">
       <strong>PROLYOT</strong>
       <small>TRAVEL &amp; HOLIDAYS</small>
@@ -556,8 +604,8 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </div>
-  <p>© <span id="year"></span> PROLYOT Travel &amp; Holidays. All rights reserved.</p>
-  <p class="footer-note">Travel plans are subject to provider availability, applicable requirements and terms. Visa assistance does not guarantee approval.</p>
+  <p>© <span id="year">2026</span> PROLYOT Travel &amp; Holidays. All rights reserved.</p>
+  <p class="footer-note">Travel plans are subject to provider availability, applicable requirements and terms. Visa assistance does not guarantee approval. Hajj and Umrah arrangements are subject to government regulations and authorised providers.</p>
 </footer>
 
 <script src="script.js"></script>
