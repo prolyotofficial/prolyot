@@ -53,6 +53,11 @@
     .dest-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; }
     .dest-card { display:flex; flex-direction:column; padding:22px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(194,163,95,.22); }
     .dest-card[hidden] { display:none; }
+    .dest-card { position:relative; overflow:hidden; isolation:isolate; min-height:360px; }
+    .dest-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+    .dest-card.has-photo::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(14,21,38,.45) 0%,rgba(14,21,38,.84) 60%,rgba(14,21,38,.95) 100%); }
+    .dest-card.has-photo h2, .dest-card.has-photo .dest-blurb, .dest-card.has-photo li { text-shadow:0 1px 6px rgba(0,0,0,.55); }
+    .dest-card.has-photo .dest-blurb { color:#e8ebf2; }
     .dest-top { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
     .dest-flag { font-size:38px; line-height:1; }
     .dest-card h2 { margin:0; font-family:'Playfair Display',serif; font-size:22px; color:#fff; }
@@ -132,7 +137,8 @@
     <p class="dest-count" id="dest-count" aria-live="polite"></p>
 
     <div class="dest-grid" id="dest-grid">
-      <article class="dest-card" data-region="Asia" data-search="maldives asia overwater villas and private resort islands snorkelling and diving on coral reefs sunset and dolphin cruises sandbank picnics malé city and hulhumalé beach">
+      <article class="dest-card has-photo" data-region="Asia" data-search="maldives asia overwater villas and private resort islands snorkelling and diving on coral reefs sunset and dolphin cruises sandbank picnics malé city and hulhumalé beach">
+        <img class="dest-photo" src="https://unsplash.com/photos/DcS6Ge40DZ0/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇲🇻</span>
           <div>
@@ -151,7 +157,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Maldives." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="united arab emirates middle east &amp; africa burj khalifa and dubai mall desert safari with dune driving palm jumeirah and dubai marina sheikh zayed grand mosque, abu dhabi louvre abu dhabi">
+      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="united arab emirates middle east &amp; africa burj khalifa and dubai mall desert safari with dune driving palm jumeirah and dubai marina sheikh zayed grand mosque, abu dhabi louvre abu dhabi">
+        <img class="dest-photo" src="https://unsplash.com/photos/lMo2HjtoUpM/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇦🇪</span>
           <div>
@@ -171,6 +178,7 @@
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20Arab%20Emirates." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
       <article class="dest-card" data-region="Asia" data-search="thailand asia grand palace and temples in bangkok phi phi islands and phuket beaches krabi and railay beach chiang mai old city and mountains ayutthaya historical park">
+        
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇹🇭</span>
           <div>
@@ -189,7 +197,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Thailand." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="singapore asia gardens by the bay marina bay sands and the waterfront sentosa island attractions singapore zoo and night safari chinatown and little india">
+      <article class="dest-card has-photo" data-region="Asia" data-search="singapore asia gardens by the bay marina bay sands and the waterfront sentosa island attractions singapore zoo and night safari chinatown and little india">
+        <img class="dest-photo" src="https://unsplash.com/photos/PWfRdLTCtms/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇸🇬</span>
           <div>
@@ -208,7 +217,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Singapore." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="malaysia asia petronas twin towers, kuala lumpur batu caves langkawi islands and cable car genting highlands george town, penang">
+      <article class="dest-card has-photo" data-region="Asia" data-search="malaysia asia petronas twin towers, kuala lumpur batu caves langkawi islands and cable car genting highlands george town, penang">
+        <img class="dest-photo" src="https://unsplash.com/photos/6U-sSfBV-gM/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇲🇾</span>
           <div>
@@ -227,7 +237,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Malaysia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="saudi arabia middle east &amp; africa makkah and madinah for hajj and umrah (muslim pilgrims) alula heritage sites and rock formations historic al-balad, jeddah diriyah and riyadh red sea coast">
+      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="saudi arabia middle east &amp; africa makkah and madinah for hajj and umrah (muslim pilgrims) alula heritage sites and rock formations historic al-balad, jeddah diriyah and riyadh red sea coast">
+        <img class="dest-photo" src="https://unsplash.com/photos/EORKjdmuewo/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇸🇦</span>
           <div>
@@ -246,7 +257,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Saudi%20Arabia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="sri lanka asia sigiriya rock fortress temple of the tooth, kandy ella and the nine arches bridge galle fort and southern beaches yala national park safari">
+      <article class="dest-card has-photo" data-region="Asia" data-search="sri lanka asia sigiriya rock fortress temple of the tooth, kandy ella and the nine arches bridge galle fort and southern beaches yala national park safari">
+        <img class="dest-photo" src="https://unsplash.com/photos/-E7dpukTajA/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇱🇰</span>
           <div>
@@ -265,7 +277,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Sri%20Lanka." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="turkey middle east &amp; africa hagia sophia and blue mosque, istanbul cappadocia and hot air balloons pamukkale terraces ephesus ancient city antalya coast">
+      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="turkey middle east &amp; africa hagia sophia and blue mosque, istanbul cappadocia and hot air balloons pamukkale terraces ephesus ancient city antalya coast">
+        <img class="dest-photo" src="https://unsplash.com/photos/oy6jtJoEddg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇹🇷</span>
           <div>
@@ -285,6 +298,7 @@
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Turkey." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
       <article class="dest-card" data-region="Asia" data-search="macau asia ruins of st. paul&#x27;s senado square venetian macao macau tower taipa village">
+        
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇲🇴</span>
           <div>
@@ -304,6 +318,7 @@
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Macau." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
       <article class="dest-card" data-region="Asia" data-search="vietnam asia ha long bay cruise hanoi old quarter hoi an ancient town ho chi minh city da nang and ba na hills">
+        
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇻🇳</span>
           <div>
@@ -322,7 +337,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Vietnam." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="indonesia (bali) asia ubud rice terraces and culture tanah lot and uluwatu temples nusa penida viewpoints mount batur sunrise trek seminyak and kuta beaches">
+      <article class="dest-card has-photo" data-region="Asia" data-search="indonesia (bali) asia ubud rice terraces and culture tanah lot and uluwatu temples nusa penida viewpoints mount batur sunrise trek seminyak and kuta beaches">
+        <img class="dest-photo" src="https://unsplash.com/photos/-2WlTWZLnRc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇮🇩</span>
           <div>
@@ -341,7 +357,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Indonesia%20%28Bali%29." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="japan asia shibuya and senso-ji, tokyo fushimi inari shrine, kyoto mount fuji and hakone osaka castle and street food nara park">
+      <article class="dest-card has-photo" data-region="Asia" data-search="japan asia shibuya and senso-ji, tokyo fushimi inari shrine, kyoto mount fuji and hakone osaka castle and street food nara park">
+        <img class="dest-photo" src="https://unsplash.com/photos/j9g3L8EWVNQ/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇯🇵</span>
           <div>
@@ -360,7 +377,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Japan." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="south korea asia gyeongbokgung palace, seoul n seoul tower jeju island gamcheon culture village, busan nami island">
+      <article class="dest-card has-photo" data-region="Asia" data-search="south korea asia gyeongbokgung palace, seoul n seoul tower jeju island gamcheon culture village, busan nami island">
+        <img class="dest-photo" src="https://unsplash.com/photos/vNmIgrRiGf8/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇰🇷</span>
           <div>
@@ -379,7 +397,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20South%20Korea." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Asia" data-search="india asia taj mahal, agra jaipur forts and palaces kerala backwaters goa beaches meenakshi temple, madurai ladakh">
+      <article class="dest-card has-photo" data-region="Asia" data-search="india asia taj mahal, agra jaipur forts and palaces kerala backwaters goa beaches meenakshi temple, madurai ladakh">
+        <img class="dest-photo" src="https://unsplash.com/photos/Thr_TUYPtAk/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇮🇳</span>
           <div>
@@ -399,7 +418,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20India." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="egypt middle east &amp; africa pyramids of giza and the sphinx valley of the kings and karnak, luxor nile cruise egyptian museum, cairo red sea diving at hurghada and sharm el-sheikh">
+      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="egypt middle east &amp; africa pyramids of giza and the sphinx valley of the kings and karnak, luxor nile cruise egyptian museum, cairo red sea diving at hurghada and sharm el-sheikh">
+        <img class="dest-photo" src="https://unsplash.com/photos/Nsi6jZ9tRZo/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇪🇬</span>
           <div>
@@ -418,7 +438,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Egypt." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="jordan middle east &amp; africa petra wadi rum desert camps dead sea floating jerash roman ruins amman citadel">
+      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="jordan middle east &amp; africa petra wadi rum desert camps dead sea floating jerash roman ruins amman citadel">
+        <img class="dest-photo" src="https://unsplash.com/photos/_td6Nl1hAmc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇯🇴</span>
           <div>
@@ -438,6 +459,7 @@
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Jordan." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
       <article class="dest-card" data-region="Middle East &amp; Africa" data-search="oman middle east &amp; africa sultan qaboos grand mosque, muscat wadi shab wahiba sands nizwa fort and souq muttrah corniche">
+        
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇴🇲</span>
           <div>
@@ -456,7 +478,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Oman." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Europe" data-search="france europe eiffel tower and louvre, paris palace of versailles french riviera, nice mont saint-michel loire valley châteaux">
+      <article class="dest-card has-photo" data-region="Europe" data-search="france europe eiffel tower and louvre, paris palace of versailles french riviera, nice mont saint-michel loire valley châteaux">
+        <img class="dest-photo" src="https://unsplash.com/photos/WSfJ4AqOwzI/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇫🇷</span>
           <div>
@@ -475,7 +498,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20France." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Europe" data-search="italy europe colosseum and vatican city, rome venice canals florence duomo and uffizi amalfi coast pompeii">
+      <article class="dest-card has-photo" data-region="Europe" data-search="italy europe colosseum and vatican city, rome venice canals florence duomo and uffizi amalfi coast pompeii">
+        <img class="dest-photo" src="https://unsplash.com/photos/75XHJzEIeUc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇮🇹</span>
           <div>
@@ -494,7 +518,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Italy." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Europe" data-search="switzerland europe jungfraujoch, top of europe zermatt and the matterhorn lucerne and chapel bridge interlaken rhine falls">
+      <article class="dest-card has-photo" data-region="Europe" data-search="switzerland europe jungfraujoch, top of europe zermatt and the matterhorn lucerne and chapel bridge interlaken rhine falls">
+        <img class="dest-photo" src="https://unsplash.com/photos/uNxBuqboM20/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇨🇭</span>
           <div>
@@ -513,7 +538,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Switzerland." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Europe" data-search="united kingdom europe tower of london and westminster buckingham palace edinburgh castle stonehenge oxford and cambridge">
+      <article class="dest-card has-photo" data-region="Europe" data-search="united kingdom europe tower of london and westminster buckingham palace edinburgh castle stonehenge oxford and cambridge">
+        <img class="dest-photo" src="https://unsplash.com/photos/pP9FTBUjxOg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇬🇧</span>
           <div>
@@ -533,6 +559,7 @@
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20Kingdom." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
       <article class="dest-card" data-region="Europe" data-search="spain europe sagrada família, barcelona alhambra, granada prado museum, madrid alcázar of seville balearic islands">
+        
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇪🇸</span>
           <div>
@@ -551,7 +578,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Spain." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Europe" data-search="greece europe acropolis, athens santorini mykonos meteora monasteries knossos palace, crete">
+      <article class="dest-card has-photo" data-region="Europe" data-search="greece europe acropolis, athens santorini mykonos meteora monasteries knossos palace, crete">
+        <img class="dest-photo" src="https://unsplash.com/photos/PRsCAYW_7Bg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇬🇷</span>
           <div>
@@ -570,7 +598,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Greece." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Americas &amp; Oceania" data-search="united states americas &amp; oceania statue of liberty and times square, new york grand canyon golden gate bridge, san francisco las vegas yellowstone national park">
+      <article class="dest-card has-photo" data-region="Americas &amp; Oceania" data-search="united states americas &amp; oceania statue of liberty and times square, new york grand canyon golden gate bridge, san francisco las vegas yellowstone national park">
+        <img class="dest-photo" src="https://unsplash.com/photos/RuNjzZFWNnQ/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇺🇸</span>
           <div>
@@ -589,7 +618,8 @@
         </ul>
         <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20States." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
       </article>
-      <article class="dest-card" data-region="Americas &amp; Oceania" data-search="australia americas &amp; oceania sydney opera house and harbour bridge great barrier reef uluru great ocean road melbourne laneways and cafes">
+      <article class="dest-card has-photo" data-region="Americas &amp; Oceania" data-search="australia americas &amp; oceania sydney opera house and harbour bridge great barrier reef uluru great ocean road melbourne laneways and cafes">
+        <img class="dest-photo" src="https://unsplash.com/photos/Qoa0_qlwEOs/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
         <div class="dest-top">
           <span class="dest-flag" aria-hidden="true">🇦🇺</span>
           <div>
@@ -612,7 +642,7 @@
 
     <p class="dest-empty" id="dest-empty" hidden>No match found. <a href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20am%20looking%20for%20a%20destination%20that%20is%20not%20listed." target="_blank" rel="noopener noreferrer">Ask us on WhatsApp</a> and we'll help.</p>
 
-    <p class="dest-note">Attractions shown are popular highlights, not a full list. Availability, entry rules, visa requirements and prices vary and must be confirmed. Hajj and Umrah arrangements are subject to government regulations, quotas and authorised providers.</p>
+    <p class="dest-note">Attractions shown are popular highlights, not a full list. Availability, entry rules, visa requirements and prices vary and must be confirmed. Hajj and Umrah arrangements are subject to government regulations, quotas and authorised providers. Photos are from Unsplash and are for illustration only.</p>
   </div>
 </main>
 
