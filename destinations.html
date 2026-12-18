@@ -53,11 +53,13 @@
     .dest-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; }
     .dest-card { display:flex; flex-direction:column; padding:22px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(194,163,95,.22); }
     .dest-card[hidden] { display:none; }
-    .dest-card { position:relative; overflow:hidden; isolation:isolate; min-height:360px; }
-    .dest-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
-    .dest-card.has-photo::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(14,21,38,.45) 0%,rgba(14,21,38,.84) 60%,rgba(14,21,38,.95) 100%); }
-    .dest-card.has-photo h2, .dest-card.has-photo .dest-blurb, .dest-card.has-photo li { text-shadow:0 1px 6px rgba(0,0,0,.55); }
-    .dest-card.has-photo .dest-blurb { color:#e8ebf2; }
+    .dest-card { padding:0; overflow:hidden; }
+    .dest-banner { position:relative; height:190px; background:linear-gradient(135deg,#25365A 0%,#3a4f7d 55%,#7a6538 100%); }
+    .dest-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .dest-banner::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(14,21,38,0) 48%,rgba(14,21,38,.80) 100%); pointer-events:none; }
+    .dest-banner .dest-top { position:absolute; left:18px; right:18px; bottom:14px; margin:0; z-index:1; }
+    .dest-banner .dest-card h2, .dest-banner h2, .dest-banner .dest-region, .dest-banner .dest-flag { text-shadow:0 1px 8px rgba(0,0,0,.6); }
+    .dest-body { display:flex; flex-direction:column; flex:1; padding:18px 22px 22px; }
     .dest-top { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
     .dest-flag { font-size:38px; line-height:1; }
     .dest-card h2 { margin:0; font-family:'Playfair Display',serif; font-size:22px; color:#fff; }
@@ -137,506 +139,606 @@
     <p class="dest-count" id="dest-count" aria-live="polite"></p>
 
     <div class="dest-grid" id="dest-grid">
-      <article class="dest-card has-photo" data-region="Asia" data-search="maldives asia overwater villas and private resort islands snorkelling and diving on coral reefs sunset and dolphin cruises sandbank picnics malé city and hulhumalé beach">
-        <img class="dest-photo" src="https://unsplash.com/photos/DcS6Ge40DZ0/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇲🇻</span>
-          <div>
-            <h2>Maldives</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="maldives asia overwater villas and private resort islands snorkelling and diving on coral reefs sunset and dolphin cruises sandbank picnics malé city and hulhumalé beach">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/DcS6Ge40DZ0/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇲🇻</span>
+            <div>
+              <h2>Maldives</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Island resorts, clear lagoons and honeymoon getaways.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Island resorts, clear lagoons and honeymoon getaways.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Overwater villas and private resort islands</li>
           <li>Snorkelling and diving on coral reefs</li>
           <li>Sunset and dolphin cruises</li>
           <li>Sandbank picnics</li>
           <li>Malé city and Hulhumalé beach</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Maldives." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Maldives." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="united arab emirates middle east &amp; africa burj khalifa and dubai mall desert safari with dune driving palm jumeirah and dubai marina sheikh zayed grand mosque, abu dhabi louvre abu dhabi">
-        <img class="dest-photo" src="https://unsplash.com/photos/lMo2HjtoUpM/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇦🇪</span>
-          <div>
-            <h2>United Arab Emirates</h2>
-            <span class="dest-region">Middle East &amp; Africa</span>
+      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="united arab emirates middle east &amp; africa burj khalifa and dubai mall desert safari with dune driving palm jumeirah and dubai marina sheikh zayed grand mosque, abu dhabi louvre abu dhabi">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/lMo2HjtoUpM/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇦🇪</span>
+            <div>
+              <h2>United Arab Emirates</h2>
+              <span class="dest-region">Middle East &amp; Africa</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Skyscrapers, desert adventures and shopping in Dubai and Abu Dhabi.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Skyscrapers, desert adventures and shopping in Dubai and Abu Dhabi.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Burj Khalifa and Dubai Mall</li>
           <li>Desert safari with dune driving</li>
           <li>Palm Jumeirah and Dubai Marina</li>
           <li>Sheikh Zayed Grand Mosque, Abu Dhabi</li>
           <li>Louvre Abu Dhabi</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20Arab%20Emirates." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20Arab%20Emirates." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
       <article class="dest-card" data-region="Asia" data-search="thailand asia grand palace and temples in bangkok phi phi islands and phuket beaches krabi and railay beach chiang mai old city and mountains ayutthaya historical park">
-        
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇹🇭</span>
-          <div>
-            <h2>Thailand</h2>
-            <span class="dest-region">Asia</span>
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/wd3tQvk0WXA/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇹🇭</span>
+            <div>
+              <h2>Thailand</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Temples, island beaches, street food and lively nightlife.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Temples, island beaches, street food and lively nightlife.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Grand Palace and temples in Bangkok</li>
           <li>Phi Phi Islands and Phuket beaches</li>
           <li>Krabi and Railay Beach</li>
           <li>Chiang Mai old city and mountains</li>
           <li>Ayutthaya historical park</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Thailand." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Thailand." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="singapore asia gardens by the bay marina bay sands and the waterfront sentosa island attractions singapore zoo and night safari chinatown and little india">
-        <img class="dest-photo" src="https://unsplash.com/photos/PWfRdLTCtms/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇸🇬</span>
-          <div>
-            <h2>Singapore</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="singapore asia gardens by the bay marina bay sands and the waterfront sentosa island attractions singapore zoo and night safari chinatown and little india">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/PWfRdLTCtms/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇸🇬</span>
+            <div>
+              <h2>Singapore</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">A clean, modern city that is easy for families.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">A clean, modern city that is easy for families.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Gardens by the Bay</li>
           <li>Marina Bay Sands and the waterfront</li>
           <li>Sentosa Island attractions</li>
           <li>Singapore Zoo and Night Safari</li>
           <li>Chinatown and Little India</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Singapore." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Singapore." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="malaysia asia petronas twin towers, kuala lumpur batu caves langkawi islands and cable car genting highlands george town, penang">
-        <img class="dest-photo" src="https://unsplash.com/photos/6U-sSfBV-gM/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇲🇾</span>
-          <div>
-            <h2>Malaysia</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="malaysia asia petronas twin towers, kuala lumpur batu caves langkawi islands and cable car genting highlands george town, penang">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/6U-sSfBV-gM/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇲🇾</span>
+            <div>
+              <h2>Malaysia</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">City skylines, islands, highlands and food.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">City skylines, islands, highlands and food.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Petronas Twin Towers, Kuala Lumpur</li>
           <li>Batu Caves</li>
           <li>Langkawi islands and cable car</li>
           <li>Genting Highlands</li>
           <li>George Town, Penang</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Malaysia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Malaysia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="saudi arabia middle east &amp; africa makkah and madinah for hajj and umrah (muslim pilgrims) alula heritage sites and rock formations historic al-balad, jeddah diriyah and riyadh red sea coast">
-        <img class="dest-photo" src="https://unsplash.com/photos/EORKjdmuewo/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇸🇦</span>
-          <div>
-            <h2>Saudi Arabia</h2>
-            <span class="dest-region">Middle East &amp; Africa</span>
+      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="saudi arabia middle east &amp; africa makkah and madinah for hajj and umrah (muslim pilgrims) alula heritage sites and rock formations historic al-balad, jeddah diriyah and riyadh red sea coast">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/EORKjdmuewo/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇸🇦</span>
+            <div>
+              <h2>Saudi Arabia</h2>
+              <span class="dest-region">Middle East &amp; Africa</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Pilgrimage destinations plus fast-growing heritage and leisure travel.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Pilgrimage destinations plus fast-growing heritage and leisure travel.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Makkah and Madinah for Hajj and Umrah (Muslim pilgrims)</li>
           <li>AlUla heritage sites and rock formations</li>
           <li>Historic Al-Balad, Jeddah</li>
           <li>Diriyah and Riyadh</li>
           <li>Red Sea coast</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Saudi%20Arabia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Saudi%20Arabia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="sri lanka asia sigiriya rock fortress temple of the tooth, kandy ella and the nine arches bridge galle fort and southern beaches yala national park safari">
-        <img class="dest-photo" src="https://unsplash.com/photos/-E7dpukTajA/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇱🇰</span>
-          <div>
-            <h2>Sri Lanka</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="sri lanka asia sigiriya rock fortress temple of the tooth, kandy ella and the nine arches bridge galle fort and southern beaches yala national park safari">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/-E7dpukTajA/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇱🇰</span>
+            <div>
+              <h2>Sri Lanka</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Beaches, tea hills, wildlife and ancient cities.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Beaches, tea hills, wildlife and ancient cities.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Sigiriya Rock Fortress</li>
           <li>Temple of the Tooth, Kandy</li>
           <li>Ella and the Nine Arches Bridge</li>
           <li>Galle Fort and southern beaches</li>
           <li>Yala National Park safari</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Sri%20Lanka." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Sri%20Lanka." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="turkey middle east &amp; africa hagia sophia and blue mosque, istanbul cappadocia and hot air balloons pamukkale terraces ephesus ancient city antalya coast">
-        <img class="dest-photo" src="https://unsplash.com/photos/oy6jtJoEddg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇹🇷</span>
-          <div>
-            <h2>Turkey</h2>
-            <span class="dest-region">Middle East &amp; Africa</span>
+      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="turkey middle east &amp; africa hagia sophia and blue mosque, istanbul cappadocia and hot air balloons pamukkale terraces ephesus ancient city antalya coast">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/oy6jtJoEddg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇹🇷</span>
+            <div>
+              <h2>Turkey</h2>
+              <span class="dest-region">Middle East &amp; Africa</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">History, bazaars and landscapes across two continents.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">History, bazaars and landscapes across two continents.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Hagia Sophia and Blue Mosque, Istanbul</li>
           <li>Cappadocia and hot air balloons</li>
           <li>Pamukkale terraces</li>
           <li>Ephesus ancient city</li>
           <li>Antalya coast</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Turkey." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Turkey." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
       <article class="dest-card" data-region="Asia" data-search="macau asia ruins of st. paul&#x27;s senado square venetian macao macau tower taipa village">
-        
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇲🇴</span>
-          <div>
-            <h2>Macau</h2>
-            <span class="dest-region">Asia</span>
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/owxIUiaW9Zw/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇲🇴</span>
+            <div>
+              <h2>Macau</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">A compact city mixing Portuguese heritage and resorts.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">A compact city mixing Portuguese heritage and resorts.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Ruins of St. Paul&#x27;s</li>
           <li>Senado Square</li>
           <li>Venetian Macao</li>
           <li>Macau Tower</li>
           <li>Taipa Village</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Macau." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Macau." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
       <article class="dest-card" data-region="Asia" data-search="vietnam asia ha long bay cruise hanoi old quarter hoi an ancient town ho chi minh city da nang and ba na hills">
-        
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇻🇳</span>
-          <div>
-            <h2>Vietnam</h2>
-            <span class="dest-region">Asia</span>
+        <div class="dest-banner no-photo">
+          
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇻🇳</span>
+            <div>
+              <h2>Vietnam</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Bays, old towns and great food from north to south.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Bays, old towns and great food from north to south.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Ha Long Bay cruise</li>
           <li>Hanoi Old Quarter</li>
           <li>Hoi An ancient town</li>
           <li>Ho Chi Minh City</li>
           <li>Da Nang and Ba Na Hills</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Vietnam." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Vietnam." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="indonesia (bali) asia ubud rice terraces and culture tanah lot and uluwatu temples nusa penida viewpoints mount batur sunrise trek seminyak and kuta beaches">
-        <img class="dest-photo" src="https://unsplash.com/photos/-2WlTWZLnRc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇮🇩</span>
-          <div>
-            <h2>Indonesia (Bali)</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="indonesia (bali) asia ubud rice terraces and culture tanah lot and uluwatu temples nusa penida viewpoints mount batur sunrise trek seminyak and kuta beaches">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/-2WlTWZLnRc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇮🇩</span>
+            <div>
+              <h2>Indonesia (Bali)</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Rice terraces, temples and beaches in Bali.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Rice terraces, temples and beaches in Bali.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Ubud rice terraces and culture</li>
           <li>Tanah Lot and Uluwatu temples</li>
           <li>Nusa Penida viewpoints</li>
           <li>Mount Batur sunrise trek</li>
           <li>Seminyak and Kuta beaches</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Indonesia%20%28Bali%29." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Indonesia%20%28Bali%29." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="japan asia shibuya and senso-ji, tokyo fushimi inari shrine, kyoto mount fuji and hakone osaka castle and street food nara park">
-        <img class="dest-photo" src="https://unsplash.com/photos/j9g3L8EWVNQ/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇯🇵</span>
-          <div>
-            <h2>Japan</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="japan asia shibuya and senso-ji, tokyo fushimi inari shrine, kyoto mount fuji and hakone osaka castle and street food nara park">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/j9g3L8EWVNQ/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇯🇵</span>
+            <div>
+              <h2>Japan</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Traditional temples, modern cities and mountain scenery.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Traditional temples, modern cities and mountain scenery.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Shibuya and Senso-ji, Tokyo</li>
           <li>Fushimi Inari Shrine, Kyoto</li>
           <li>Mount Fuji and Hakone</li>
           <li>Osaka Castle and street food</li>
           <li>Nara Park</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Japan." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Japan." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="south korea asia gyeongbokgung palace, seoul n seoul tower jeju island gamcheon culture village, busan nami island">
-        <img class="dest-photo" src="https://unsplash.com/photos/vNmIgrRiGf8/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇰🇷</span>
-          <div>
-            <h2>South Korea</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="south korea asia gyeongbokgung palace, seoul n seoul tower jeju island gamcheon culture village, busan nami island">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/vNmIgrRiGf8/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇰🇷</span>
+            <div>
+              <h2>South Korea</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Palaces, pop culture, islands and food.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Palaces, pop culture, islands and food.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Gyeongbokgung Palace, Seoul</li>
           <li>N Seoul Tower</li>
           <li>Jeju Island</li>
           <li>Gamcheon Culture Village, Busan</li>
           <li>Nami Island</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20South%20Korea." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20South%20Korea." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Asia" data-search="india asia taj mahal, agra jaipur forts and palaces kerala backwaters goa beaches meenakshi temple, madurai ladakh">
-        <img class="dest-photo" src="https://unsplash.com/photos/Thr_TUYPtAk/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇮🇳</span>
-          <div>
-            <h2>India</h2>
-            <span class="dest-region">Asia</span>
+      <article class="dest-card" data-region="Asia" data-search="india asia taj mahal, agra jaipur forts and palaces kerala backwaters goa beaches meenakshi temple, madurai ladakh">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/Thr_TUYPtAk/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇮🇳</span>
+            <div>
+              <h2>India</h2>
+              <span class="dest-region">Asia</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Heritage, hills, beaches and spiritual journeys.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Heritage, hills, beaches and spiritual journeys.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Taj Mahal, Agra</li>
           <li>Jaipur forts and palaces</li>
           <li>Kerala backwaters</li>
           <li>Goa beaches</li>
           <li>Meenakshi Temple, Madurai</li>
           <li>Ladakh</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20India." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20India." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="egypt middle east &amp; africa pyramids of giza and the sphinx valley of the kings and karnak, luxor nile cruise egyptian museum, cairo red sea diving at hurghada and sharm el-sheikh">
-        <img class="dest-photo" src="https://unsplash.com/photos/Nsi6jZ9tRZo/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇪🇬</span>
-          <div>
-            <h2>Egypt</h2>
-            <span class="dest-region">Middle East &amp; Africa</span>
+      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="egypt middle east &amp; africa pyramids of giza and the sphinx valley of the kings and karnak, luxor nile cruise egyptian museum, cairo red sea diving at hurghada and sharm el-sheikh">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/Nsi6jZ9tRZo/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇪🇬</span>
+            <div>
+              <h2>Egypt</h2>
+              <span class="dest-region">Middle East &amp; Africa</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Ancient wonders and Red Sea resorts.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Ancient wonders and Red Sea resorts.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Pyramids of Giza and the Sphinx</li>
           <li>Valley of the Kings and Karnak, Luxor</li>
           <li>Nile cruise</li>
           <li>Egyptian Museum, Cairo</li>
           <li>Red Sea diving at Hurghada and Sharm el-Sheikh</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Egypt." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Egypt." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Middle East &amp; Africa" data-search="jordan middle east &amp; africa petra wadi rum desert camps dead sea floating jerash roman ruins amman citadel">
-        <img class="dest-photo" src="https://unsplash.com/photos/_td6Nl1hAmc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇯🇴</span>
-          <div>
-            <h2>Jordan</h2>
-            <span class="dest-region">Middle East &amp; Africa</span>
+      <article class="dest-card" data-region="Middle East &amp; Africa" data-search="jordan middle east &amp; africa petra wadi rum desert camps dead sea floating jerash roman ruins amman citadel">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/_td6Nl1hAmc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇯🇴</span>
+            <div>
+              <h2>Jordan</h2>
+              <span class="dest-region">Middle East &amp; Africa</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Desert landscapes and ancient sites.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Desert landscapes and ancient sites.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Petra</li>
           <li>Wadi Rum desert camps</li>
           <li>Dead Sea floating</li>
           <li>Jerash Roman ruins</li>
           <li>Amman Citadel</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Jordan." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Jordan." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
       <article class="dest-card" data-region="Middle East &amp; Africa" data-search="oman middle east &amp; africa sultan qaboos grand mosque, muscat wadi shab wahiba sands nizwa fort and souq muttrah corniche">
-        
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇴🇲</span>
-          <div>
-            <h2>Oman</h2>
-            <span class="dest-region">Middle East &amp; Africa</span>
+        <div class="dest-banner no-photo">
+          
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇴🇲</span>
+            <div>
+              <h2>Oman</h2>
+              <span class="dest-region">Middle East &amp; Africa</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Quiet beaches, forts, wadis and desert.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Quiet beaches, forts, wadis and desert.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Sultan Qaboos Grand Mosque, Muscat</li>
           <li>Wadi Shab</li>
           <li>Wahiba Sands</li>
           <li>Nizwa Fort and souq</li>
           <li>Muttrah Corniche</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Oman." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Oman." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Europe" data-search="france europe eiffel tower and louvre, paris palace of versailles french riviera, nice mont saint-michel loire valley châteaux">
-        <img class="dest-photo" src="https://unsplash.com/photos/WSfJ4AqOwzI/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇫🇷</span>
-          <div>
-            <h2>France</h2>
-            <span class="dest-region">Europe</span>
+      <article class="dest-card" data-region="Europe" data-search="france europe eiffel tower and louvre, paris palace of versailles french riviera, nice mont saint-michel loire valley châteaux">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/WSfJ4AqOwzI/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇫🇷</span>
+            <div>
+              <h2>France</h2>
+              <span class="dest-region">Europe</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Art, landmarks and countryside.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Art, landmarks and countryside.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Eiffel Tower and Louvre, Paris</li>
           <li>Palace of Versailles</li>
           <li>French Riviera, Nice</li>
           <li>Mont Saint-Michel</li>
           <li>Loire Valley châteaux</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20France." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20France." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Europe" data-search="italy europe colosseum and vatican city, rome venice canals florence duomo and uffizi amalfi coast pompeii">
-        <img class="dest-photo" src="https://unsplash.com/photos/75XHJzEIeUc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇮🇹</span>
-          <div>
-            <h2>Italy</h2>
-            <span class="dest-region">Europe</span>
+      <article class="dest-card" data-region="Europe" data-search="italy europe colosseum and vatican city, rome venice canals florence duomo and uffizi amalfi coast pompeii">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/75XHJzEIeUc/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇮🇹</span>
+            <div>
+              <h2>Italy</h2>
+              <span class="dest-region">Europe</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">History, food and coastal views.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">History, food and coastal views.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Colosseum and Vatican City, Rome</li>
           <li>Venice canals</li>
           <li>Florence Duomo and Uffizi</li>
           <li>Amalfi Coast</li>
           <li>Pompeii</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Italy." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Italy." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Europe" data-search="switzerland europe jungfraujoch, top of europe zermatt and the matterhorn lucerne and chapel bridge interlaken rhine falls">
-        <img class="dest-photo" src="https://unsplash.com/photos/uNxBuqboM20/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇨🇭</span>
-          <div>
-            <h2>Switzerland</h2>
-            <span class="dest-region">Europe</span>
+      <article class="dest-card" data-region="Europe" data-search="switzerland europe jungfraujoch, top of europe zermatt and the matterhorn lucerne and chapel bridge interlaken rhine falls">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/uNxBuqboM20/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇨🇭</span>
+            <div>
+              <h2>Switzerland</h2>
+              <span class="dest-region">Europe</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Alpine mountains, trains and lakes.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Alpine mountains, trains and lakes.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Jungfraujoch, Top of Europe</li>
           <li>Zermatt and the Matterhorn</li>
           <li>Lucerne and Chapel Bridge</li>
           <li>Interlaken</li>
           <li>Rhine Falls</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Switzerland." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Switzerland." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Europe" data-search="united kingdom europe tower of london and westminster buckingham palace edinburgh castle stonehenge oxford and cambridge">
-        <img class="dest-photo" src="https://unsplash.com/photos/pP9FTBUjxOg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇬🇧</span>
-          <div>
-            <h2>United Kingdom</h2>
-            <span class="dest-region">Europe</span>
+      <article class="dest-card" data-region="Europe" data-search="united kingdom europe tower of london and westminster buckingham palace edinburgh castle stonehenge oxford and cambridge">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/pP9FTBUjxOg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇬🇧</span>
+            <div>
+              <h2>United Kingdom</h2>
+              <span class="dest-region">Europe</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Royal history, castles and cities.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Royal history, castles and cities.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Tower of London and Westminster</li>
           <li>Buckingham Palace</li>
           <li>Edinburgh Castle</li>
           <li>Stonehenge</li>
           <li>Oxford and Cambridge</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20Kingdom." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20Kingdom." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
       <article class="dest-card" data-region="Europe" data-search="spain europe sagrada família, barcelona alhambra, granada prado museum, madrid alcázar of seville balearic islands">
-        
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇪🇸</span>
-          <div>
-            <h2>Spain</h2>
-            <span class="dest-region">Europe</span>
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/R5_73cghmZE/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇪🇸</span>
+            <div>
+              <h2>Spain</h2>
+              <span class="dest-region">Europe</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Architecture, beaches and festivals.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Architecture, beaches and festivals.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Sagrada Família, Barcelona</li>
           <li>Alhambra, Granada</li>
           <li>Prado Museum, Madrid</li>
           <li>Alcázar of Seville</li>
           <li>Balearic Islands</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Spain." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Spain." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Europe" data-search="greece europe acropolis, athens santorini mykonos meteora monasteries knossos palace, crete">
-        <img class="dest-photo" src="https://unsplash.com/photos/PRsCAYW_7Bg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇬🇷</span>
-          <div>
-            <h2>Greece</h2>
-            <span class="dest-region">Europe</span>
+      <article class="dest-card" data-region="Europe" data-search="greece europe acropolis, athens santorini mykonos meteora monasteries knossos palace, crete">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/PRsCAYW_7Bg/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇬🇷</span>
+            <div>
+              <h2>Greece</h2>
+              <span class="dest-region">Europe</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Ancient ruins and island views.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Ancient ruins and island views.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Acropolis, Athens</li>
           <li>Santorini</li>
           <li>Mykonos</li>
           <li>Meteora monasteries</li>
           <li>Knossos Palace, Crete</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Greece." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Greece." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Americas &amp; Oceania" data-search="united states americas &amp; oceania statue of liberty and times square, new york grand canyon golden gate bridge, san francisco las vegas yellowstone national park">
-        <img class="dest-photo" src="https://unsplash.com/photos/RuNjzZFWNnQ/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇺🇸</span>
-          <div>
-            <h2>United States</h2>
-            <span class="dest-region">Americas &amp; Oceania</span>
+      <article class="dest-card" data-region="Americas &amp; Oceania" data-search="united states americas &amp; oceania statue of liberty and times square, new york grand canyon golden gate bridge, san francisco las vegas yellowstone national park">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/RuNjzZFWNnQ/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇺🇸</span>
+            <div>
+              <h2>United States</h2>
+              <span class="dest-region">Americas &amp; Oceania</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Big cities, national parks and entertainment.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Big cities, national parks and entertainment.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Statue of Liberty and Times Square, New York</li>
           <li>Grand Canyon</li>
           <li>Golden Gate Bridge, San Francisco</li>
           <li>Las Vegas</li>
           <li>Yellowstone National Park</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20States." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20United%20States." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
-      <article class="dest-card has-photo" data-region="Americas &amp; Oceania" data-search="australia americas &amp; oceania sydney opera house and harbour bridge great barrier reef uluru great ocean road melbourne laneways and cafes">
-        <img class="dest-photo" src="https://unsplash.com/photos/Qoa0_qlwEOs/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-        <div class="dest-top">
-          <span class="dest-flag" aria-hidden="true">🇦🇺</span>
-          <div>
-            <h2>Australia</h2>
-            <span class="dest-region">Americas &amp; Oceania</span>
+      <article class="dest-card" data-region="Americas &amp; Oceania" data-search="australia americas &amp; oceania sydney opera house and harbour bridge great barrier reef uluru great ocean road melbourne laneways and cafes">
+        <div class="dest-banner">
+          <img class="dest-photo" src="https://unsplash.com/photos/Qoa0_qlwEOs/download?force=true&w=640" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="dest-top">
+            <span class="dest-flag" aria-hidden="true">🇦🇺</span>
+            <div>
+              <h2>Australia</h2>
+              <span class="dest-region">Americas &amp; Oceania</span>
+            </div>
           </div>
         </div>
-        <p class="dest-blurb">Beaches, reef and wide open landscapes.</p>
-        <p class="dest-label">POPULAR ATTRACTIONS</p>
-        <ul>
+        <div class="dest-body">
+          <p class="dest-blurb">Beaches, reef and wide open landscapes.</p>
+          <p class="dest-label">POPULAR ATTRACTIONS</p>
+          <ul>
           <li>Sydney Opera House and Harbour Bridge</li>
           <li>Great Barrier Reef</li>
           <li>Uluru</li>
           <li>Great Ocean Road</li>
           <li>Melbourne laneways and cafes</li>
-        </ul>
-        <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Australia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+          </ul>
+          <a class="dest-enquire" href="https://wa.me/917561020900?text=Hello%20PROLYOT%2C%20I%20would%20like%20to%20enquire%20about%20travel%20to%20Australia." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span>→</span></a>
+        </div>
       </article>
     </div>
 
