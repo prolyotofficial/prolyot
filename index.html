@@ -13,6 +13,9 @@
   <link rel="canonical" href="https://prolyot.com/">
 
   <!-- PROLYOT Favicon -->
+  <link rel="alternate" hreflang="en" href="https://prolyot.com/">
+  <link rel="alternate" hreflang="ta" href="https://prolyot.com/ta/">
+  <link rel="alternate" hreflang="x-default" href="https://prolyot.com/">
   <link rel="icon" type="image/png" sizes="512x512" href="https://prolyot.com/prolyot-logo.png">
   <link rel="apple-touch-icon" href="https://prolyot.com/prolyot-logo.png">
 
@@ -42,6 +45,7 @@
     "areaServed": "IN",
     "description": "Travel planning and assistance for holidays, flights, hotels, car rentals, visa services and travel support, including Hajj and Umrah travel enquiries.",
     "slogan": "Your Journey with a Signature.",
+    "sameAs": ["https://www.instagram.com/prolyot.travel", "https://www.facebook.com/share/1BDjJQxXXV/"],
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+917561020900",
@@ -209,6 +213,20 @@
       padding: 10px 22px;
       font-size: 13px;
     }
+      /*LANG-START*/
+    .lang-switch{display:flex;gap:4px;align-items:center;margin-left:auto;margin-right:12px;font-family:'DM Sans','Noto Sans Tamil',sans-serif}
+    .lang-switch a{padding:7px 12px;border-radius:50px;font-size:13px;font-weight:700;line-height:1;text-decoration:none;color:#e7e2d4;background:#141d33;border:1px solid rgba(194,163,95,.55)}
+    .lang-switch a[aria-current="true"]{background:#c2a35f;color:#141d33;border-color:#c2a35f}
+    .footer-social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+    .footer-social a{padding:8px 16px;border-radius:50px;border:1px solid rgba(194,163,95,.55);color:inherit;font-size:13px;font-weight:600;text-decoration:none}
+    .footer-social a:hover{background:rgba(194,163,95,.18)}
+    html[lang="ta"] body,html[lang="ta"] button,html[lang="ta"] input,html[lang="ta"] select,html[lang="ta"] textarea,html[lang="ta"] .pg,html[lang="ta"] .dest-page{font-family:'Noto Sans Tamil','DM Sans',sans-serif}
+    html[lang="ta"] h1,html[lang="ta"] h2,html[lang="ta"] h3,html[lang="ta"] h4{font-family:'Noto Sans Tamil','DM Sans',sans-serif}
+    html[lang="ta"] *:not(.brand-copy):not(.brand-copy *){letter-spacing:normal!important;text-transform:none!important}
+    html[lang="ta"] p,html[lang="ta"] li,html[lang="ta"] summary{line-height:1.85}
+    html[lang="ta"] h1,html[lang="ta"] h2{line-height:1.35}
+    @media(max-width:480px){.lang-switch{margin-right:8px}.lang-switch a{padding:6px 10px;font-size:12px}}
+    /*LANG-END*/
   </style>
 </head>
 
@@ -225,6 +243,7 @@
     </span>
   </a>
 
+  <div class="lang-switch" role="group" aria-label="Language"><a href="/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/ta/" hreflang="ta" lang="ta">தமிழ்</a></div>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
     <span></span><span></span><span></span>
   </button>
@@ -618,6 +637,11 @@
     <p class="contact-detail">Email: <a href="mailto:prolyotofficial@gmail.com">prolyotofficial@gmail.com</a></p>
     <p class="contact-detail">First office planned for Tirunelveli, Tamil Nadu, India.</p>
     <a class="button button-outline footer-email-button" href="mailto:prolyotofficial@gmail.com?subject=Travel%20Enquiry%20-%20PROLYOT">Email PROLYOT</a>
+  </div>
+
+  <div class="footer-social">
+    <a href="https://www.instagram.com/prolyot.travel" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.facebook.com/share/1BDjJQxXXV/" target="_blank" rel="noopener noreferrer">Facebook</a>
   </div>
 
   <div class="footer-links">
